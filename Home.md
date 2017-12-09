@@ -1,11 +1,11 @@
-WELCOME TO GRAPHPLAN
------------------
+# WELCOME TO GRAPHPLAN
 
 Here is some information on running Graphplan, and on writing your own
 domains and problems for it.
 
-RUNNING GRAPHPLAN
------------------
+
+## RUNNING GRAPHPLAN
+
 Decstation object code is in "graphplan" and sparc object code
 is in "graphplan.sparc".  If you are accessing this through the Web,
 you should set your "load to local disk" option and copy the files you
@@ -17,24 +17,27 @@ that corresponds to a domain in Prodigy, and then it will ask for a
 "facts" file that corresponds to a problem in Prodigy.  Our naming
 convention is:
 
-	operator files look like: domainname_ops
-	facts files look like: domainname_facts[modifier]
+- **operator files** look like: _domainname_ops_
+
+- **facts files** look like: _domainname_facts[modifier]_
 
 Graphplan will then ask for some options.  If you just hit return for
 all of them, it will run in its default mode, returning a plan when it
 finds one.  Some interesting options: 
 
-Info type: enter "1" if you want to see what the action-levels of the
-	graph look like and to see it searching through goal sets.  
-	Enter "2" if you want more gory detail.
+- **Info type:** enter "1" if you want to see what the action-levels of the
+graph look like and to see it searching through goal sets.  
+Enter "2" if you want more gory detail.**
 
-X viewing: Use this to see an animation of what is going on.  Also
-        allows you to save the results to a postscript file.   (For some
-	reason, animation makes the DECstation code really huge, so there
-	are two versions here for the DECs and the one with animation is
-	gzipped.)
+- **X viewing:** Use this to see an animation of what is going on.  Also
+allows you to save the results to a postscript file.   (For some
+reason, animation makes the DECstation code really huge, so there
+are two versions here for the DECs and the one with animation is
+gzipped.)
 
-Other:	'I' means do a quick check to toss out irrelevant initial
+Other:	
+
+	'I' means do a quick check to toss out irrelevant initial
 	    conditions.  See, for example, "rocket_factsBIG"
 
 	'L' is a speedup using the reasoning: if I have m goals with
@@ -61,8 +64,7 @@ We may have some other options available that we are currently playing with.
 There are also command line arguments. Type "graphplan -h" to get a list.
 
 	
-FILE FORMATS
-------------
+## FILE FORMATS
 
 The format for the operator and fact files can be seen in the
 examples. Graphplan takes operator files in three formats: (1) our own
@@ -77,29 +79,29 @@ the file is "#" in which case it assumes format (3).
 
 A few key points:
 
-A. There is currently no inference of "not".  In fact, graphplan just
-treats "not" as a string of characters, just like "in" or "have".
-If you have an operator A that requires P to be false then
-you need to define a new proposition Q that just happens to be
-equivalent to (not P).  For instance, if P is, say,
-(on-ground <y>), then we might have Q be (not on-ground <y>), or
-(not-on-ground <y>) or (up-in-the-air <y>).
+- A) There is currently no inference of "not".  In fact, graphplan just
+	treats "not" as a string of characters, just like "in" or "have".
+	If you have an operator A that requires P to be false then
+	you need to define a new proposition Q that just happens to be
+	equivalent to (not P).  For instance, if P is, say,
+	(on-ground <y>), then we might have Q be (not on-ground <y>), or
+	(not-on-ground <y>) or (up-in-the-air <y>).
 
-B. In formats (1) and (3), the way to delete something is to put the
-word "del" as the first element of the list.  E.g., (del on-ground <y>) 
-deletes (on-ground <y>).
+- B) In formats (1) and (3), the way to delete something is to put the
+	word "del" as the first element of the list.  E.g., (del on-ground <y>) 
+	deletes (on-ground <y>).
 
-C. You can't use the underscore character "_" in any token.  I.e., write
-"on-ground" instead of "on_ground".
+- C) You can't use the underscore character "_" in any token.  I.e., write
+	"on-ground" instead of "on_ground".
 
-D. It is assumed that if two parameters to a given operator
-have different names, like <x>, <y>, then they MUST match to values
-with different names.  This will hold until we can figure out what the
-right semantics of adding and deleting the same thing should be....
+- D) It is assumed that if two parameters to a given operator
+	have different names, like <x>, <y>, then they MUST match to values
+	with different names.  This will hold until we can figure out what the
+	right semantics of adding and deleting the same thing should be....
 
-E. In format (2), our parser only understands comments beginning with
-a ";".  Also, no inference or control rules, no lisp functions, and no
-type heirarchies.
+- E) In format (2), our parser only understands comments beginning with
+	a ";".  Also, no inference or control rules, no lisp functions, and no
+	type heirarchies.
 
 
 For the format of facts (problem) files, see any of the "_facts" files.
@@ -108,48 +110,46 @@ starting facts (in a list beginning with the keyword "preconds")
 followed by the desired goals (in a list beginning with the keyword
 "effects"). 
 
------------------------------------------------------------------------
-Description of worlds in this directory:
+## Description of worlds in this directory:
 
-blocks: standard blocks world. "blocks_ops" in format (3), 
-	"blocks_ops.lisp" in format (2).
+- blocks: standard blocks world. "blocks_ops" in format (3), 
+"blocks_ops.lisp" in format (2).
 
-        the domain "blocks_facts_impossible" is a simple example of
-	an interesting unsolvable problem.
+The domain "blocks_facts_impossible" is a simple example of
+an interesting unsolvable problem.
 
-fixit:  Russell's flat tire domain.  Some of the names have been changed
-	for increased readability (e.g., "not unfastened" --> "fastened")
+- fixit:  Russell's flat tire domain.  Some of the names have been changed
+for increased readability (e.g., "not unfastened" --> "fastened")
 
-link30: Link-repeat domain from [VB94]
+- link30: Link-repeat domain from [VB94]
 
-logistics: logistics domain with trucks and planes, from Prodigy (in
-	particular, from [Veloso '92])
+- logistics: logistics domain with trucks and planes, from Prodigy (in
+particular, from [Veloso '92])
 
-mblocks: Like blocks but with multiple robot arms.
+- mblocks: Like blocks but with multiple robot arms.
 
-monkey: monkey and bananas. From UCPOP from Prodigy.
+- monkey: monkey and bananas. From UCPOP from Prodigy.
 
-rocket: rocket domain, allowing for multiple rockets.  See if you can
-	figure out what's going on in "rocket_facts_fun".
-
-	In "rocket_factsBIG" is a domain that requires the "I" option
-	(graphplan has an internal array that is exceeded without it
-	-- we will change the program to be more flexible "real soon")
+- rocket: rocket domain, allowing for multiple rockets.  See if you can
+figure out what's going on in "rocket_facts_fun". In "rocket_factsBIG" is a domain that requires the "I" option
+(graphplan has an internal array that is exceeded without it
+-- we will change the program to be more flexible "real soon")
 	
-rocket_original: original rocket domain from Prodigy
+- rocket_original: original rocket domain from Prodigy
 
-rocketf: Just like rocket, but now fuel is a cargo.
+- rocketf: Just like rocket, but now fuel is a cargo.
 
-testcase: a "bicycles and cars" matching problem.  "vehicles" (bikes)
-	can only go nearby, but "multiuse" (cars) can go near or far. 
+- testcase: a "bicycles and cars" matching problem.  "vehicles" (bikes)
+can only go nearby, but "multiuse" (cars) can go near or far. 
 
 BW.tar.gz: [BW] artificial domains. tar'ed and gzip'ed.
 
----------------------------------------------------------------------
 
-Here is a sample run, with comments in [[BRACKETS]]. The program has
+## Simple run
+
+Here is a sample run, with comments in [ [BRACKETS] ]. The program has
 changed slightly since this trace....
-
+```
 % graphplan
 give file name for operators: fixit_ops  [[THIS IS LIKE A PRODIGY DOMAIN FILE]]
 open
@@ -242,7 +242,7 @@ roughly correspond to the number of nodes in a searcher like Prodigy.
 (2.89 secs) is longer than reported in the paper because of the time
 used in printing to the screen]]
 
-
+```
 
 DISCLAIMER
 ----------
