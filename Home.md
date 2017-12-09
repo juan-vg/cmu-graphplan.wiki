@@ -1,4 +1,5 @@
 WELCOME TO GRAPHPLAN
+-----------------
 
 Here is some information on running Graphplan, and on writing your own
 domains and problems for it.
@@ -242,9 +243,8 @@ roughly correspond to the number of nodes in a searcher like Prodigy.
 used in printing to the screen]]
 
 
-=======================================================================
-		DISCLAIMER
-		----------
+
+DISCLAIMER
+----------
 This software is made available AS IS, and neither the authors nor CMU
 make any warranty about the software or its performance!!
-=======================================================================
